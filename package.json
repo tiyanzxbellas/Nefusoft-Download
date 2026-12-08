@@ -1,0 +1,7 @@
+{
+  "name": "nefusoft-download",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Halaman download NefuSoft Anime"
+}
