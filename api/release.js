@@ -1,34 +1,31 @@
 // Info rilis terbaru (versi, ukuran, tanggal) untuk ditampilkan di halaman.
+// Tidak memakai API GitHub (ada batas akses); cukup membaca file rilis: version.txt + header file aplikasi.
 export const config = { runtime: 'edge' };
 
 const OWNER = process.env.GH_OWNER || 'tiyanzxbellas';
 const REPO = process.env.GH_REPO || 'Nefusoft-ANIME-V1.3';
-const TAG = process.env.GH_TAG || 'android-latest';
-const ASSET = process.env.GH_ASSET || 'NefusoftAnime.apk';
+const PLATFORMS = {
+  android: { tag: process.env.GH_TAG || 'android-latest', asset: process.env.GH_ASSET || 'NefusoftAnime.apk' },
+  ios: { tag: process.env.GH_IOS_TAG || 'ios-latest', asset: process.env.GH_IOS_ASSET || 'NefusoftAnime.ipa' },
+};
 
-const json = (body, status = 200) => new Response(JSON.stringify(body), {
-  status,
+const json = (body) => new Response(JSON.stringify(body), {
   headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' },
 });
+const H = { 'User-Agent': 'nefusoft-download' };
 
-export default async function handler() {
-  const h = { 'User-Agent': 'nefusoft-download', Accept: 'application/vnd.github+json' };
-  if (process.env.GITHUB_TOKEN) h.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`; // opsional, menaikkan batas API
+export default async function handler(request) {
+  const { tag, asset } = PLATFORMS[new URL(request.url).searchParams.get('p') === 'ios' ? 'ios' : 'android'];
+  const base = `https://github.com/${OWNER}/${REPO}/releases/download/${tag}`;
   try {
-    const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases/tags/${TAG}`, { headers: h });
-    if (r.ok) {
-      const j = await r.json();
-      const a = (j.assets || []).find((x) => x.name === ASSET);
-      if (a) {
-        const m = /versionName=([0-9.]+)/.exec(j.body || '');
-        return json({ ok: true, version: m ? m[1] : null, size: a.size, updated: a.updated_at, downloads: a.download_count });
-      }
+    const [v, head] = await Promise.all([
+      fetch(`${base}/version.txt`, { headers: H, redirect: 'follow' }).then((r) => (r.ok ? r.text() : null)).catch(() => null),
+      fetch(`${base}/${asset}`, { method: 'HEAD', headers: H, redirect: 'follow' }),
+    ]);
+    if (head.ok) {
+      const version = v && /^[0-9][0-9.]*$/.test(v.trim()) ? v.trim() : null;
+      return json({ ok: true, version, size: Number(head.headers.get('content-length')) || null, updated: head.headers.get('last-modified') });
     }
-  } catch (e) { /* lanjut ke cadangan */ }
-  // Cadangan: ambil ukuran & tanggal dari header file (tidak terkena batas API)
-  try {
-    const r = await fetch(`https://github.com/${OWNER}/${REPO}/releases/download/${TAG}/${ASSET}`, { method: 'HEAD', redirect: 'follow', headers: { 'User-Agent': 'nefusoft-download' } });
-    if (r.ok) return json({ ok: true, version: null, size: Number(r.headers.get('content-length')) || null, updated: r.headers.get('last-modified'), downloads: null });
   } catch (e) { /* abaikan */ }
-  return json({ ok: false }, 200);
+  return json({ ok: false });
 }

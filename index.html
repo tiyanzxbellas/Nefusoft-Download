@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Download NefuSoft Anime untuk Android</title>
-<meta name="description" content="Download aplikasi NefuSoft Anime untuk Android. Nonton anime, donghua, dan baca manga gratis. Versi terbaru selalu tersedia.">
+<title>Download NefuSoft Anime untuk Android &amp; iPhone</title>
+<meta name="description" content="Download aplikasi NefuSoft Anime untuk Android dan iPhone. Nonton anime, donghua, dan baca manga gratis. Versi terbaru selalu tersedia.">
 <meta name="theme-color" content="#0a0a0c">
 <meta property="og:title" content="Download NefuSoft Anime untuk Android">
 <meta property="og:description" content="Nonton anime, donghua, dan baca manga gratis. Unduh APK versi terbaru.">
@@ -47,6 +47,12 @@ ul.feat li{font-size:14px;color:rgba(255,255,255,.85);padding:12px 14px;backgrou
 .links a{color:var(--gold);text-decoration:none;font-weight:700}
 .links a:hover{text-decoration:underline}
 .warn{margin-top:18px;font-size:12px;color:var(--dim);text-align:center}
+.tabs{display:inline-flex;gap:6px;margin-top:24px;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:999px}
+.tab{appearance:none;border:0;background:transparent;color:var(--dim);font:inherit;font-weight:800;font-size:13px;letter-spacing:.06em;padding:10px 22px;border-radius:999px;cursor:pointer;transition:all .15s}
+.tab.on{background:var(--gold);color:#000}
+.pane[hidden]{display:none}
+.alert{margin-top:18px;text-align:left;font-size:13px;line-height:1.55;color:rgba(255,255,255,.85);background:rgba(246,207,128,.08);border:1px solid rgba(246,207,128,.3);border-radius:14px;padding:14px 16px}
+.alert b{color:var(--gold)}
 footer{text-align:center;color:rgba(255,255,255,.3);font-size:11px;margin-top:36px;letter-spacing:.06em}
 </style>
 </head>
@@ -55,29 +61,46 @@ footer{text-align:center;color:rgba(255,255,255,.3);font-size:11px;margin-top:36
   <header class="hero">
     <img class="logo" src="/logo.webp" alt="NefuSoft" width="112" height="112">
     <h1>Nefu<span>Soft</span></h1>
-    <p class="sub">Aplikasi Android untuk nonton anime &amp; donghua dan baca manga. Gratis, tanpa ribet.</p>
-    <a class="btn" id="dl" href="/download" download="NefusoftAnime.apk">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
-      DOWNLOAD APK
-    </a>
-    <div class="meta" id="meta"><span class="chip"><span class="sk"></span></span></div>
-    <p class="warn">Untuk Android 8.0 ke atas. Belum tersedia untuk iPhone.</p>
+    <p class="sub">Aplikasi untuk nonton anime &amp; donghua dan baca manga. Gratis, tanpa ribet.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" id="tab-android" role="tab" onclick="pick('android')">🤖 Android</button>
+      <button class="tab" id="tab-ios" role="tab" onclick="pick('ios')">🍎 iPhone</button>
+    </div>
+
+    <div class="pane" id="pane-android">
+      <a class="btn" href="/download" download="NefusoftAnime.apk">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+        DOWNLOAD APK
+      </a>
+      <div class="meta" id="meta-android"><span class="chip"><span class="sk"></span></span></div>
+      <p class="warn">Untuk Android 8.0 ke atas.</p>
+    </div>
+
+    <div class="pane" id="pane-ios" hidden>
+      <a class="btn" href="/download-ios" download="NefusoftAnime.ipa">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+        DOWNLOAD IPA
+      </a>
+      <div class="meta" id="meta-ios"><span class="chip"><span class="sk"></span></span></div>
+      <p class="warn">Untuk iPhone/iPad dengan iOS 16 ke atas.</p>
+      <div class="alert"><b>Penting:</b> file IPA ini belum ditandatangani Apple, jadi <b>tidak bisa langsung diinstall</b> dengan menekan file. Pasang lewat <b>Sideloadly</b> atau <b>AltStore</b> (panduan di bawah). Versi iPhone masih tahap awal: belum ada notifikasi pembaruan, unduhan offline, dan lompat intro/outro seperti di Android.</div>
+    </div>
   </header>
 
   <section class="card">
     <h2>Fitur</h2>
     <ul class="feat">
       <li>🎬 Anime, donghua &amp; manga dalam satu aplikasi</li>
-      <li>⬇️ Unduh episode &amp; tonton offline</li>
-      <li>🔔 Notifikasi episode &amp; chapter baru</li>
-      <li>⏭️ Lompat intro/outro &amp; AutoNext</li>
+      <li>⬇️ Unduh episode &amp; tonton offline <i style="opacity:.5">(Android)</i></li>
+      <li>🔔 Notifikasi episode &amp; chapter baru <i style="opacity:.5">(Android)</i></li>
+      <li>⏭️ Lompat intro/outro &amp; AutoNext <i style="opacity:.5">(Android)</i></li>
       <li>🕘 Riwayat tonton &amp; daftar favorit</li>
       <li>💾 Backup &amp; pulihkan data</li>
     </ul>
   </section>
 
-  <section class="card">
-    <h2>Cara install</h2>
+  <section class="card pane" id="how-android">
+    <h2>Cara install (Android)</h2>
     <ol>
       <li>Tekan tombol <b>Download APK</b> di atas dan tunggu sampai selesai.</li>
       <li>Buka file <b>NefusoftAnime.apk</b> dari notifikasi unduhan atau folder Download.</li>
@@ -87,6 +110,20 @@ footer{text-align:center;color:rgba(255,255,255,.3);font-size:11px;margin-top:36
     <p class="note"><b>Memperbarui?</b> Cukup download dan install versi terbaru di atas aplikasi lama. Tidak perlu uninstall, dan data riwayat serta favorit tetap aman.</p>
   </section>
 
+  <section class="card pane" id="how-ios" hidden>
+    <h2>Cara install (iPhone)</h2>
+    <ol>
+      <li>Download file <b>IPA</b> di atas (lebih mudah dari komputer).</li>
+      <li>Pasang <b>Sideloadly</b> (Windows/Mac) atau <b>AltStore</b> dari situs resminya.</li>
+      <li>Sambungkan iPhone ke komputer dengan kabel, lalu pilih <b>Percayai Komputer Ini</b>.</li>
+      <li>Di Sideloadly, tarik file IPA ke jendelanya, masukkan <b>Apple ID</b>, lalu tekan <b>Start</b>.</li>
+      <li>Di iPhone: <b>Pengaturan → Umum → VPN &amp; Pengelolaan Perangkat</b>, lalu percayai Apple ID kamu.</li>
+      <li>iOS 16 ke atas: <b>Pengaturan → Privasi &amp; Keamanan → Mode Pengembang</b>, aktifkan, lalu restart iPhone.</li>
+      <li>Buka aplikasi <b>NefuSoft</b>.</li>
+    </ol>
+    <p class="note"><b>Perlu diketahui:</b> dengan Apple ID gratis, aplikasi hanya berlaku <b>7 hari</b>, lalu harus dipasang ulang dengan cara yang sama (AltStore bisa memperpanjang otomatis saat iPhone dan komputer terhubung). Akun Apple Developer berbayar membuat masa berlaku jadi 1 tahun. Disarankan memakai Apple ID khusus, bukan akun utama.</p>
+  </section>
+
   <p class="links">Lebih suka lewat browser? <a href="https://nefusoft2.tiyan.my.id" rel="noopener">Buka versi web</a></p>
   <footer>NEFUSOFT © <span id="y"></span></footer>
 </div>
@@ -94,15 +131,29 @@ footer{text-align:center;color:rgba(255,255,255,.3);font-size:11px;margin-top:36
 document.getElementById('y').textContent = new Date().getFullYear();
 const mb = (b) => (b / 1048576).toFixed(1).replace('.', ',') + ' MB';
 const dt = (s) => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }); };
-fetch('/api/release').then(r => r.json()).then(j => {
-  const meta = document.getElementById('meta');
-  if (!j.ok) { meta.innerHTML = ''; return; }
-  const chips = [];
-  if (j.version) chips.push('Versi <b>' + j.version + '</b>');
-  if (j.size) chips.push('Ukuran <b>' + mb(j.size) + '</b>');
-  if (j.updated && dt(j.updated)) chips.push('Diperbarui <b>' + dt(j.updated) + '</b>');
-  meta.innerHTML = chips.map(c => '<span class="chip">' + c + '</span>').join('');
-}).catch(() => { document.getElementById('meta').innerHTML = ''; });
+function pick(p) {
+  for (const k of ['android', 'ios']) {
+    const on = k === p;
+    document.getElementById('pane-' + k).hidden = !on;
+    document.getElementById('how-' + k).hidden = !on;
+    document.getElementById('tab-' + k).classList.toggle('on', on);
+  }
+}
+const isApple = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+pick(isApple ? 'ios' : 'android');
+
+function load(p) {
+  const meta = document.getElementById('meta-' + p);
+  fetch('/api/release' + (p === 'ios' ? '?p=ios' : '')).then(r => r.json()).then(j => {
+    if (!j.ok) { meta.innerHTML = ''; return; }
+    const chips = [];
+    if (j.version) chips.push('Versi <b>' + j.version + '</b>');
+    if (j.size) chips.push('Ukuran <b>' + mb(j.size) + '</b>');
+    if (j.updated && dt(j.updated)) chips.push('Diperbarui <b>' + dt(j.updated) + '</b>');
+    meta.innerHTML = chips.map(c => '<span class="chip">' + c + '</span>').join('');
+  }).catch(() => { meta.innerHTML = ''; });
+}
+load('android'); load('ios');
 </script>
 </body>
 </html>
